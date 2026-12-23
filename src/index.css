@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #172554;
+    background-color: #f4f7fb;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin scrollbars for enterprise tables and dark sidebar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+
+@media print {
+  @page {
+    margin: 10mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  /* When a receipt / application / report is open, print only that area: hide everything
+     that is neither the print area, inside it, nor one of its ancestors (display:none, so
+     the hidden app takes no space and the document starts at the top of page 1). */
+  body:has(.print-area) #root *:not(:has(.print-area)):not(.print-area):not(.print-area *) {
+    display: none !important;
+  }
+  /* Flatten the ancestors (fixed overlays, scroll boxes, flex/grid shells). */
+  body:has(.print-area) #root *:has(.print-area) {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+    transform: none !important;
+    backdrop-filter: none !important;
+  }
+  body:has(.print-area) .print-area {
+    padding: 0 !important;
+  }
+  /* A receipt / application dialog takes priority over a page-level print area beneath it. */
+  body:has([role='dialog'] .print-area) .print-area:not([role='dialog'] .print-area) {
+    display: none !important;
+  }
+  /* Nothing inside a print area may clip: scroll boxes and rounded cards print in full. */
+  .print-area .overflow-x-auto,
+  .print-area .overflow-auto,
+  .print-area .overflow-hidden {
+    overflow: visible !important;
+  }
+  /* Report tables: every column on the page (landscape A4), wrapped cells, no split rows. */
+  .report-print table {
+    width: 100% !important;
+    font-size: 7.5px !important;
+  }
+  .report-print th,
+  .report-print td {
+    white-space: normal !important;
+    padding: 3px 4px !important;
+  }
+  .report-print tr {
+    break-inside: avoid;
+  }
+  /* Office + Member copies share one A4 sheet (cut along the dashed line). */
+  .receipt-sheet {
+    zoom: 0.78;
+    break-inside: avoid;
+  }
+  .receipt-copy {
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* The subscription report has 18 columns: print it on landscape A4 by default. */
+@page report-landscape {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  .report-print {
+    page: report-landscape;
+  }
+}

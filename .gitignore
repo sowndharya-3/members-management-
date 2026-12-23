@@ -1,0 +1,23 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local archives and tool/editor state (not part of the app)
+*.zip
+.remember/
+.agents/
+.aistudio/
+.cursor/
+.gemini/
+.vscode/
+.claude/
+.playwright-mcp/
+.todo
+metadata.json
+AGENTS.md
+CLAUDE.md
